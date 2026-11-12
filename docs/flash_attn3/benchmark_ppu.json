@@ -1,0 +1,191 @@
+{
+  "measured_at_utc": "2026-11-12T03:12:02.582634+00:00",
+  "source_sha256": "63d979f35971a6adc53e38ee944ebf3c8c743ac17dcb5cc840bc12afd7debb15",
+  "device": "_CudaDeviceProperties(name='PPU-ZW810E', major=8, minor=0, total_memory=97920MB, multi_processor_count=64, uuid=019e120d-4891-0308-0000-000000dcf004, pci_bus_id=28, pci_device_id=0, pci_domain_id=0, L2_cache_size=64MB)",
+  "torch": "2.10.0",
+  "triton": "3.5.0",
+  "gems_path": "/mnt/cpfs/xiangbin/codex/gems/FlagGems/src/flag_gems/__init__.py",
+  "dtype": "bfloat16",
+  "heads": 32,
+  "kv_heads": 4,
+  "head_dim": 128,
+  "page_size": 16,
+  "timing": "median of 3 CUDA graph measurements, 100 ms each",
+  "scenarios": {
+    "prefill_8k_x1": {
+      "configuration": {
+        "block_m": 128,
+        "block_n": 64,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "vendor_fa3": {
+        "median_ms": 6.416871236165365,
+        "samples_ms": [
+          6.4167477416992185,
+          6.416871236165365,
+          6.41687993367513
+        ],
+        "max_abs_error": 0.0
+      },
+      "gems_existing": {
+        "median_ms": 9.783307876586914,
+        "samples_ms": [
+          9.783307876586914,
+          9.774661636352539,
+          9.787705993652343
+        ],
+        "max_abs_error": 0.00390625
+      },
+      "gems_fa3": {
+        "median_ms": 7.653237562913161,
+        "samples_ms": [
+          7.653237562913161,
+          7.646749525803786,
+          7.655930797870343
+        ],
+        "max_abs_error": 0.00390625
+      }
+    },
+    "prefill_4k_x4": {
+      "configuration": {
+        "block_m": 128,
+        "block_n": 64,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "vendor_fa3": {
+        "median_ms": 6.627519124348958,
+        "samples_ms": [
+          6.62742925008138,
+          6.627522684733073,
+          6.627519124348958
+        ],
+        "max_abs_error": 0.0
+      },
+      "gems_existing": {
+        "median_ms": 10.526978047688802,
+        "samples_ms": [
+          10.526978047688802,
+          10.531071556939018,
+          10.52508044772678
+        ],
+        "max_abs_error": 0.0078125
+      },
+      "gems_fa3": {
+        "median_ms": 7.98146603902181,
+        "samples_ms": [
+          7.973872947692871,
+          7.981884702046712,
+          7.98146603902181
+        ],
+        "max_abs_error": 0.0078125
+      }
+    },
+    "prefill_1k_x8": {
+      "configuration": {
+        "block_m": 128,
+        "block_n": 32,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "vendor_fa3": {
+        "median_ms": 1.0100092261728615,
+        "samples_ms": [
+          1.0099938684580279,
+          1.0102300239331794,
+          1.0100092261728615
+        ],
+        "max_abs_error": 0.0
+      },
+      "gems_existing": {
+        "median_ms": 2.0584935665130617,
+        "samples_ms": [
+          2.058237393697103,
+          2.0586178143819174,
+          2.0584935665130617
+        ],
+        "max_abs_error": 0.0078125
+      },
+      "gems_fa3": {
+        "median_ms": 1.2863712756664722,
+        "samples_ms": [
+          1.2863117862057376,
+          1.2863712756664722,
+          1.286517571783685
+        ],
+        "max_abs_error": 0.0078125
+      }
+    },
+    "decode_4k_b64": {
+      "configuration": {
+        "block_m": 16,
+        "block_n": 64,
+        "num_warps": 2,
+        "num_stages": 3
+      },
+      "vendor_fa3": {
+        "median_ms": 0.37832903553777775,
+        "samples_ms": [
+          0.3782068389316775,
+          0.37870514898589164,
+          0.37832903553777775
+        ],
+        "max_abs_error": 0.0
+      },
+      "gems_existing": {
+        "median_ms": 0.5238931546036486,
+        "samples_ms": [
+          0.5238931546036486,
+          0.5239798500899869,
+          0.5234906013975752
+        ],
+        "max_abs_error": 0.000244140625
+      },
+      "gems_fa3": {
+        "median_ms": 0.3850553681951692,
+        "samples_ms": [
+          0.3850291501558744,
+          0.38510248051133267,
+          0.3850553681951692
+        ],
+        "max_abs_error": 0.00048828125
+      }
+    },
+    "decode_16k_b64": {
+      "configuration": {
+        "block_m": 16,
+        "block_n": 64,
+        "num_warps": 2,
+        "num_stages": 3
+      },
+      "vendor_fa3": {
+        "median_ms": 1.220148105156131,
+        "samples_ms": [
+          1.220148105156131,
+          1.2203497630793874,
+          1.2198491352360423
+        ],
+        "max_abs_error": 0.0
+      },
+      "gems_existing": {
+        "median_ms": 2.0384939034779865,
+        "samples_ms": [
+          2.0389965693155925,
+          2.035802054891781,
+          2.0384939034779865
+        ],
+        "max_abs_error": 0.000244140625
+      },
+      "gems_fa3": {
+        "median_ms": 1.3902426719665528,
+        "samples_ms": [
+          1.3904637618803641,
+          1.3902426719665528,
+          1.3902183640171104
+        ],
+        "max_abs_error": 0.000244140625
+      }
+    }
+  }
+}

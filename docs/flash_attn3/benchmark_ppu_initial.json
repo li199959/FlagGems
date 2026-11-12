@@ -1,0 +1,159 @@
+{
+  "device": "_CudaDeviceProperties(name='PPU-ZW810E', major=8, minor=0, total_memory=97920MB, multi_processor_count=64, uuid=019e120d-4891-0308-0000-000000dcf004, pci_bus_id=28, pci_device_id=0, pci_domain_id=0, L2_cache_size=64MB)",
+  "torch": "2.10.0",
+  "triton": "3.5.0",
+  "gems_path": "/mnt/cpfs/xiangbin/codex/gems/FlagGems/src/flag_gems/__init__.py",
+  "dtype": "bfloat16",
+  "heads": 32,
+  "kv_heads": 4,
+  "head_dim": 128,
+  "page_size": 16,
+  "timing": "median of 3 CUDA graph measurements, 100 ms each",
+  "scenarios": {
+    "prefill_8k_x1": {
+      "vendor_fa3": {
+        "median_ms": 6.419096069335938,
+        "samples_ms": [
+          6.419096069335938,
+          6.41916020711263,
+          6.419094594319661
+        ],
+        "max_abs_error": 0.0
+      },
+      "gems_existing": {
+        "median_ms": 9.781244430541992,
+        "samples_ms": [
+          9.769608459472657,
+          9.781244430541992,
+          9.782884521484375
+        ],
+        "max_abs_error": 0.00390625
+      },
+      "gems_fa3": {
+        "median_ms": 9.379030456542969,
+        "samples_ms": [
+          9.379030456542969,
+          9.380896072387696,
+          9.374619827270507
+        ],
+        "max_abs_error": 0.00390625
+      }
+    },
+    "prefill_4k_x4": {
+      "vendor_fa3": {
+        "median_ms": 6.62766845703125,
+        "samples_ms": [
+          6.62766845703125,
+          6.628908284505209,
+          6.627526041666667
+        ],
+        "max_abs_error": 0.0
+      },
+      "gems_existing": {
+        "median_ms": 10.525662655300565,
+        "samples_ms": [
+          10.525662655300565,
+          10.52486097547743,
+          10.531439463297525
+        ],
+        "max_abs_error": 0.0078125
+      },
+      "gems_fa3": {
+        "median_ms": 9.526173324584962,
+        "samples_ms": [
+          9.535907592773437,
+          9.526173324584962,
+          9.52518211364746
+        ],
+        "max_abs_error": 0.0078125
+      }
+    },
+    "prefill_1k_x8": {
+      "vendor_fa3": {
+        "median_ms": 1.009974125453404,
+        "samples_ms": [
+          1.009812405644631,
+          1.009974125453404,
+          1.0100191520922113
+        ],
+        "max_abs_error": 0.0
+      },
+      "gems_existing": {
+        "median_ms": 2.0588001728057863,
+        "samples_ms": [
+          2.0588001728057863,
+          2.0581730206807456,
+          2.0588851451873778
+        ],
+        "max_abs_error": 0.0078125
+      },
+      "gems_fa3": {
+        "median_ms": 1.4304112570626395,
+        "samples_ms": [
+          1.4302769143240792,
+          1.4313198144885078,
+          1.4304112570626395
+        ],
+        "max_abs_error": 0.0078125
+      }
+    },
+    "decode_4k_b64": {
+      "vendor_fa3": {
+        "median_ms": 0.37823170170639503,
+        "samples_ms": [
+          0.37823170170639503,
+          0.3783974416328199,
+          0.3780073129632174
+        ],
+        "max_abs_error": 0.0
+      },
+      "gems_existing": {
+        "median_ms": 0.5236537405785094,
+        "samples_ms": [
+          0.5234714528028878,
+          0.5236537405785094,
+          0.5236556163587068
+        ],
+        "max_abs_error": 0.000244140625
+      },
+      "gems_fa3": {
+        "median_ms": 0.417143476159004,
+        "samples_ms": [
+          0.417143476159004,
+          0.4173763178977646,
+          0.4170833475918949
+        ],
+        "max_abs_error": 0.00048828125
+      }
+    },
+    "decode_16k_b64": {
+      "vendor_fa3": {
+        "median_ms": 1.2205070118845245,
+        "samples_ms": [
+          1.2207462075315876,
+          1.2205070118845245,
+          1.220107567019579
+        ],
+        "max_abs_error": 0.0
+      },
+      "gems_existing": {
+        "median_ms": 2.0379226366678873,
+        "samples_ms": [
+          2.0371997356414795,
+          2.0379226366678873,
+          2.041373840967814
+        ],
+        "max_abs_error": 0.000244140625
+      },
+      "gems_fa3": {
+        "median_ms": 1.5853011358351934,
+        "samples_ms": [
+          1.5851735069638206,
+          1.5859281025235614,
+          1.5853011358351934
+        ],
+        "max_abs_error": 0.000244140625
+      }
+    }
+  }
+}

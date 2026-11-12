@@ -6651,6 +6651,17 @@ tensor into the caller-supplied `out` buffer.
   - NeuralNetwork
   stages:
   - stable: '3.0'
+- id: flash_attn3_varlen_func
+  description: Forward-only Triton attention with PackGQA, paged KV, split-KV and optional static persistent scheduling.
+  for:
+  - flash_attn_interface.flash_attn_varlen_func
+  labels:
+  - Attention
+  - FlashAttention
+  kind:
+  - NeuralNetwork
+  stages:
+  - alpha: '5.4'
 - id: flash_attn_varlen_func
   description: 'Compute attention for sequences of variable lengths within a single
     batch.
